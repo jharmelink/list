@@ -14,7 +14,7 @@ yarn lint                              # eslint (flat config scopes src + test)
 yarn lint:fix                          # eslint --fix
 yarn format                            # prettier --check
 yarn format:fix                        # prettier --write
-yarn build                             # vite library build (ES + CJS) into dist/
+yarn build                             # vite library build (ESM) into dist/
 ```
 
 Tests run with `--typecheck`, so type errors in `src/` or `test/` fail the suite even if runtime behavior is correct. Coverage thresholds (`yarn test:coverage`) are enforced: 90% lines, 80% functions/branches/statements.
@@ -45,5 +45,5 @@ source of truth for style in this repo. Do not save style rules to auto-memory.
 
 ### Build & release
 
-- Build is a Vite **library** build emitting both ESM (`index.js`) and CJS (`index.cjs`) plus `.d.ts` types (`tsconfig.build.json` is declaration-only and used by `vite-plugin-dts` — Vite produces the JS).
+- Build is a Vite **library** build emitting ESM (`index.js`) plus one bundled `index.d.ts` (`tsconfig.build.json` is declaration-only and used by `vite-plugin-dts` — Vite produces the JS).
 - Releases are automated via **semantic-release** driven by **Conventional Commits** (`commitlint` enforces this). Commit types map to changelog sections in `.releaserc.yaml`: `feat` → Features, `fix` → Bug fixes; `chore`/`perf`/`test` are hidden. Use these prefixes.

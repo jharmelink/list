@@ -439,6 +439,18 @@ All list classes inherit the following from `AbstractList`:
 | `reduce(reducer, initialValue)` | Standard reduce |
 | `toArray()` | Returns the underlying `readonly T[]` |
 
+Every list is iterable, so `for...of`, spread and `Array.from` work:
+
+```ts
+const list = List.of(1, 2, 3);
+
+for (const item of list) {
+  console.log(item);
+}
+
+[...list] // [1, 2, 3]
+```
+
 ---
 
 ## Interfaces
