@@ -507,6 +507,12 @@ describe('List', () => {
       expect(list.equals(List.of(new Money(250), new Money(100)))).toBe(true);
     });
 
+    it('should narrow the item type when find gets a type guard', () => {
+      const found: number | undefined = List.of<number | string>('a', 1).find(item => typeof item === 'number');
+
+      expect(found).toBe(1);
+    });
+
     it('should reject typed methods on other item types at compile time', () => {
       // Never called: `yarn typecheck` checks the @ts-expect-error lines.
       const typeErrors = () => {
