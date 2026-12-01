@@ -5,7 +5,7 @@ export default defineConfig(
   { ignores: ['dist/**', 'node_modules/**', 'coverage/**', '*.js', '*.cjs'] },
   tseslint.configs.recommended,
   {
-    files: ['src/**/*.ts'],
+    files: ['src/**/*.ts', 'test/**/*.ts'],
     languageOptions: {
       parserOptions: {
         project: 'tsconfig.json',
@@ -17,6 +17,11 @@ export default defineConfig(
       '@typescript-eslint/prefer-for-of': 'error',
       '@typescript-eslint/prefer-function-type': 'error',
       '@typescript-eslint/unified-signatures': 'error',
+      curly: 'error',
+      'no-restricted-syntax': [
+        'error',
+        { selector: "VariableDeclaration[kind='let']", message: 'Use const. See .claude/code-style.md.' },
+      ],
       // Prettier owns code width (printWidth 120) but does not reflow comment prose, so this guards the comment ceiling
       // only — code length is left to Prettier. See the comment-width rule in .claude/code-style.md.
       'max-len': [

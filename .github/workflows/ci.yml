@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+      - name: Install dependencies
+        run: yarn --frozen-lockfile
+      - name: Commit messages
+        if: github.event_name == 'pull_request'
+        run: yarn commitlint --from "$BASE_SHA" --to "$HEAD_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      - name: Typecheck
+        run: yarn typecheck
+      - name: Lint
+        run: yarn lint
+      - name: Format
+        run: yarn format
+      - name: Test
+        run: yarn test:coverage
+      - name: Build
+        run: yarn build
+
+  test-node-20:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20.x
+      # commitlint and semantic-release need Node 22 or later, so yarn only installs on Node 20 without the engine check.
+      - name: Install dependencies
+        run: yarn --frozen-lockfile --ignore-engines
+      - name: Test
+        run: yarn test

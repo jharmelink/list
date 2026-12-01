@@ -1,7 +1,5 @@
 branches:
   - main
-  - name: 'current-branch'
-    prerelease: '${name.replace(/\//g, "-")}'
 
 plugins:
   - '@semantic-release/commit-analyzer'
@@ -20,8 +18,6 @@ generateReleaseNotes:
         - fix
       commitsSort: 'header'
     types:
-      - type: breaking
-        section: 'Breaking changes'
       - type: feat
         section: 'Features'
       - type: fix
