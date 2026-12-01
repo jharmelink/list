@@ -12,6 +12,10 @@ export abstract class AbstractList<T> {
     return this.items.length;
   }
 
+  [Symbol.iterator](): IterableIterator<T> {
+    return this.items[Symbol.iterator]();
+  }
+
   protected create(items: readonly T[]): this {
     return new (this.constructor as new (items?: readonly T[]) => this)(items);
   }

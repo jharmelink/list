@@ -175,6 +175,19 @@ describe('AbstractList', () => {
     expect(list.toArray()).toEqual([mock1, mock2]);
   });
 
+  it('should iterate over the items in order', () => {
+    const list = List.of(mock1, mock2, mock3);
+    const visited: Mock[] = [];
+
+    for (const item of list) {
+      visited.push(item);
+    }
+
+    expect(visited).toEqual([mock1, mock2, mock3]);
+    expect([...list]).toEqual([mock1, mock2, mock3]);
+    expect(Array.from(List.of<Mock>())).toEqual([]);
+  });
+
   it('should return length', () => {
     expect(List.of(mock1, mock2, mock3).length).toBe(3);
     expect(List.of<Mock>().length).toBe(0);
