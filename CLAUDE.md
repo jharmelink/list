@@ -5,11 +5,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```sh
-yarn test                              # run all tests (vitest, with --typecheck)
+yarn typecheck                         # tsc --noEmit over src + test
+yarn test                              # run all tests (vitest)
 yarn test:coverage                     # run tests with coverage thresholds enforced
 yarn test:update                       # update snapshots
-npx vitest run test/list.spec.ts       # run a single test file
-npx vitest run -t "should group by"    # run tests matching a name
+yarn vitest run test/list.spec.ts      # run a single test file
+yarn vitest run -t "should group by"   # run tests matching a name
 yarn lint                              # eslint (flat config scopes src + test)
 yarn lint:fix                          # eslint --fix
 yarn format                            # prettier --check
@@ -17,25 +18,26 @@ yarn format:fix                        # prettier --write
 yarn build                             # vite library build (ESM) into dist/
 ```
 
-Tests run with `--typecheck`, so type errors in `src/` or `test/` fail the suite even if runtime behavior is correct. Coverage thresholds (`yarn test:coverage`) are enforced: 90% lines, 80% functions/branches/statements.
+Vitest does not typecheck `*.spec.ts` files. `yarn typecheck` does, and it is what verifies the `@ts-expect-error` lines in `test/list.spec.ts`; run it together with `yarn test`. Coverage thresholds (`yarn test:coverage`) are enforced: 90% lines, 80% functions/branches/statements.
 
 ## Architecture
 
-`@jharmelink/list` is an immutable, type-safe collection library. Every list wraps a `readonly T[]` and every transformation returns a **new** list instance — `items` is never mutated.
+`@jharmelink/list` is an immutable, type-safe collection library. A list wraps a `readonly T[]` and every transformation returns a **new** list instance — `items` is never mutated.
 
-### Class hierarchy
+### One class
 
-`AbstractList<T>` (`src/abstract-list.ts`) holds the `readonly items` array and all shared operations: non-transforming (`length`, `get`, `first`, `last`, `every`, `some`, `includes`, `findIndex`, `groupBy`, `mapBy`, `reduce`, `toArray`) and shared transforming (`concat`, `shuffle`, `sortBy`, `toSorted`).
+`List<T>` (`src/list.ts`) is the only list class. Its constructor is private: `List.from` copies its input and `List.of` takes rest arguments, so no caller holds a reference to `items`. `toArray()` returns a copy for the same reason.
 
-Concrete subclasses each add their own transforming/specialized methods and re-declare `from`/`of` static factories:
+Methods that only apply to some item types take a `this` parameter, so they only compile on a matching list:
 
-- `List<T>` — general purpose; the richest API and the entry point for `toXxxList` / `flattenToXxxList` conversions.
-- `AddableList<T extends Addable<T>>` — `.add()` folds items via each item's `add`.
-- `ComparableList<T extends Comparable<T>>` — `.equals()` for order-independent equality via each item's `equals`.
-- `MergeableList<T extends Mergeable<T>>` — `.mergeBy()` merges same-key items via each item's `merge`.
-- `NumberList` / `StringList` — primitive lists with `distinct`, `sort`, plus numeric `sum`/`sub`/`min`/`max` or string `join`.
+- `sum` / `sub` / `min` / `max` — `this: List<number>`.
+- `join` — `this: List<string>`.
+- `sort` — `this: List<S>` with `S extends number | string`.
+- `add` — items implement `Addable`; folds items via each item's `add`.
+- `equals` — items implement `Comparable`; order-independent multiset equality via each item's `equals`.
+- `mergeBy` — items implement `Mergeable`; merges same-key items via each item's `merge`.
 
-The `Addable` / `Comparable` / `Mergeable` interfaces (`src/interface/`) are the contracts that gate which typed list a value can live in.
+The `Addable` / `Comparable` / `Mergeable` interfaces live in `src/interface/`. There are no runtime checks that items implement them; the `this` types are the gate.
 
 ## Code style
 
@@ -46,4 +48,5 @@ source of truth for style in this repo. Do not save style rules to auto-memory.
 ### Build & release
 
 - Build is a Vite **library** build emitting ESM (`index.js`) plus one bundled `index.d.ts` (`tsconfig.build.json` is declaration-only and used by `vite-plugin-dts` — Vite produces the JS).
-- Releases are automated via **semantic-release** driven by **Conventional Commits** (`commitlint` enforces this). Commit types map to changelog sections in `.releaserc.yaml`: `feat` → Features, `fix` → Bug fixes; `chore`/`perf`/`test` are hidden. Use these prefixes.
+- Releases are automated via **semantic-release** driven by **Conventional Commits** (`commitlint` enforces this). Commit types map to changelog sections in `.releaserc.yaml`: `feat` → Features, `fix` → Bug fixes; `chore`/`perf`/`test` are hidden. Use these prefixes. A breaking change is `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer.
+- Only `main` publishes (`.github/workflows/publish.yml`). Pull requests and other branches run `.github/workflows/ci.yml`: commitlint, typecheck, lint, format, tests with coverage and build.

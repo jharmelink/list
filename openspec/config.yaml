@@ -1,20 +1,10 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
-
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+context: |
+  @jharmelink/list is an immutable, type-safe list library for TypeScript, published to npm as an ESM-only package.
+  It has one class, List<T>. Methods that only apply to some item types take a `this` parameter.
+  Method names follow decimal.js where it has an equivalent (add, sub, sum, equals, min, max).
+  Tech stack: TypeScript, Vite library build, Vitest, ESLint, Prettier, yarn 1.
+  Verify with: yarn typecheck, yarn lint, yarn format, yarn test:coverage, yarn build.
+  Releases are automated with semantic-release from Conventional Commits; only main publishes.
+  Code style rules are in .claude/code-style.md; the architecture is described in CLAUDE.md.

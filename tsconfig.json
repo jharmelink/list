@@ -3,16 +3,11 @@
     "module": "ES2015",
     "moduleResolution": "Bundler",
     "paths": {
-      "~/*": [
-        "./src/*"
-      ]
+      "~/*": ["./src/*"]
     },
     "removeComments": false,
     "strict": true,
     "target": "ESNext"
   },
-  "include": [
-    "src/**/*",
-    "test/**/*"
-  ]
+  "include": ["src/**/*", "test/**/*"]
 }

@@ -30,8 +30,9 @@ CLAUDE.md.
 
 ### Conventions to follow when extending
 
-- **Immutability**: never mutate `this.items`. Build a new array (`toSorted`, `concat`, spread, `Array.from`) and return a new instance.
+- **Immutability**: never mutate `this.items`. Build a new array (`toSorted`, `toReversed`, spread, `Array.from`) and return a new instance.
 - **Method overloads**: methods with an optional `mapper` (e.g. `groupBy`, `mapBy`, `distinctBy`) are declared with multiple overload signatures followed by one implementation. Match this pattern when adding similar APIs.
-- **Reusable logic lives in `src/util/`** as classes of `static` methods (`Distinct`, `Empty`, `Shuffle`, `Sort`). Subclasses delegate to these rather than reimplementing — add shared algorithms here.
-- **Conversions**: cross-list conversions come in two forms — `toXxxList(mapper)` (1:1) and `flattenToXxxList(mapper)` (item → array, flattened). Keep both when adding a new list type.
+- **Algorithms live in `src/util/`** as classes of `static` methods (`Distinct`, `Empty`, `Shuffle`, `Sort`). `List` delegates to these — add new algorithms here.
+- **Method names follow decimal.js** where it has an equivalent (`add`, `sub`, `sum`, `equals`, `min`, `max`), so a list of numbers reads like a `Decimal`. Check decimal.js before naming a new numeric method, and don't rename these.
+- **Type-specific methods**: a method that only applies to some item types takes a `this` parameter (e.g. `sum(this: List<number>)`, `add<A extends Addable<A>>(this: List<A>, ...)`) instead of a new list class. Add a `@ts-expect-error` line for it to the typing test in `test/list.spec.ts`.
 - **Path alias**: imports use `~/*` → `src/*` (configured in `tsconfig.json`, vite, and vitest). Use it instead of relative paths.
