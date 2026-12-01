@@ -21,7 +21,7 @@ All tasks were completed on the branch before this change was written.
 
 ## 3. CI and release
 
-- [x] 3.1 Add `.github/workflows/ci.yml` for pull requests and non-main pushes (commitlint, typecheck, lint, format, coverage, build); verify each step's command passes locally
+- [x] 3.1 Add `.github/workflows/ci.yml` for pull requests (commitlint, typecheck, lint, format, coverage, build); verify each step's command passes locally
 - [x] 3.2 Limit `.github/workflows/publish.yml` to `main`, run the checks before `yarn release`, use `--frozen-lockfile`, and remove the skip-tests input and the branch-name step; verify each step's command except the release passes locally
 - [x] 3.3 Remove the prerelease branch and the `breaking` type from `.releaserc.yaml`; verify the file lists only `main` under `branches`
 

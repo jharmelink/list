@@ -49,4 +49,4 @@ source of truth for style in this repo. Do not save style rules to auto-memory.
 
 - Build is a Vite **library** build emitting ESM (`index.js`) plus one bundled `index.d.ts` (`tsconfig.build.json` is declaration-only and used by `vite-plugin-dts` — Vite produces the JS).
 - Releases are automated via **semantic-release** driven by **Conventional Commits** (`commitlint` enforces this). Commit types map to changelog sections in `.releaserc.yaml`: `feat` → Features, `fix` → Bug fixes; `chore`/`perf`/`test` are hidden. Use these prefixes. A breaking change is `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer.
-- Only `main` publishes (`.github/workflows/publish.yml`). Pull requests and other branches run `.github/workflows/ci.yml`: commitlint, typecheck, lint, format, tests with coverage and build.
+- Only `main` publishes (`.github/workflows/publish.yml`). Pull requests run `.github/workflows/ci.yml`: commitlint, typecheck, lint, format, tests with coverage and build.

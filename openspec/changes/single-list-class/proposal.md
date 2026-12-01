@@ -23,7 +23,7 @@ This change is written after the work was done on the branch. It records what wa
 - `concat` accepts a list. `find`, `isEmpty` and `reverse` are added. `distinct` works on any item type.
 - Method names keep following decimal.js (`add`, `sub`, `sum`, `equals`, `min`, `max`).
 - Tooling: `yarn typecheck` replaces the `vitest --typecheck` flag, which checked nothing. ESLint enforces braces and bans `let` in `src` and `test`. Prettier checks the whole repo. commitlint loads and runs on pull requests.
-- CI: a new workflow checks pull requests and branch pushes. Only `main` publishes; branch prereleases stop.
+- CI: a new workflow checks pull requests. Only `main` publishes; branch prereleases stop.
 - `engines.node` is lowered to `>=20`.
 
 ## Capabilities
