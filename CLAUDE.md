@@ -18,7 +18,7 @@ yarn format:fix                        # prettier --write
 yarn build                             # vite library build (ESM) into dist/
 ```
 
-Vitest does not typecheck `*.spec.ts` files. `yarn typecheck` does, and it is what verifies the `@ts-expect-error` lines in `test/list.spec.ts`; run it together with `yarn test`. Coverage thresholds (`yarn test:coverage`) are enforced: 90% lines, 80% functions/branches/statements.
+Vitest does not typecheck `*.spec.ts` files. `yarn typecheck` does, and it is what verifies the `@ts-expect-error` lines in `test/list.spec.ts`; run it together with `yarn test`. Coverage thresholds (`yarn test:coverage`) are enforced: 100% lines, functions, branches and statements.
 
 ## Architecture
 
