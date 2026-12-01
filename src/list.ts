@@ -68,13 +68,13 @@ export class List<T> {
   }
 
   every(predicate: (item: T, index: number, array: readonly T[]) => boolean): boolean {
-    return this.items.every(predicate);
+    return this.toArray().every(predicate);
   }
 
   filter<S extends T>(predicate: (item: T, index: number, array: readonly T[]) => item is S): List<S>;
   filter(predicate: (item: T, index: number, array: readonly T[]) => boolean): List<T>;
   filter(predicate: (item: T, index: number, array: readonly T[]) => boolean): List<T> {
-    return new List(this.items.filter(predicate));
+    return new List(this.toArray().filter(predicate));
   }
 
   /**
@@ -86,11 +86,11 @@ export class List<T> {
   }
 
   find(predicate: (item: T, index: number, array: readonly T[]) => boolean): T | undefined {
-    return this.items.find(predicate);
+    return this.toArray().find(predicate);
   }
 
   findIndex(predicate: (item: T, index: number, array: readonly T[]) => boolean): number {
-    return this.items.findIndex(predicate);
+    return this.toArray().findIndex(predicate);
   }
 
   first(): T | undefined {
@@ -102,7 +102,7 @@ export class List<T> {
   }
 
   flatMap<K>(mapper: (item: T, index: number, array: readonly T[]) => readonly K[]): List<K> {
-    return new List(this.items.flatMap((item, index, array) => mapper(item, index, array)));
+    return new List(this.toArray().flatMap((item, index, array) => mapper(item, index, array)));
   }
 
   get(index: number): T | undefined {
@@ -147,7 +147,7 @@ export class List<T> {
   }
 
   map<K>(mapper: (item: T, index: number, array: readonly T[]) => K): List<K> {
-    return new List(this.items.map(mapper));
+    return new List(this.toArray().map(mapper));
   }
 
   mapBy<K>(identifier: (item: T) => K): Map<K, T>;
@@ -185,7 +185,7 @@ export class List<T> {
   }
 
   reduce<K>(reducer: (acc: K, cur: T, index: number, array: readonly T[]) => K, initialValue: K): K {
-    return this.items.reduce(reducer, initialValue);
+    return this.toArray().reduce(reducer, initialValue);
   }
 
   reverse(): List<T> {
@@ -197,7 +197,7 @@ export class List<T> {
   }
 
   some(predicate: (item: T, index: number, array: readonly T[]) => boolean): boolean {
-    return this.items.some(predicate);
+    return this.toArray().some(predicate);
   }
 
   /**

@@ -182,6 +182,27 @@ describe('List', () => {
       expect(list.findIndex((_, index) => index === 1)).toBe(1);
       expect(list.reduce((acc, _, index, array) => acc + index + array.length, 0)).toBe(5);
     });
+
+    it.each<[string, (list: List<number>, change: (array: readonly number[]) => boolean) => unknown]>([
+      ['every', (list, change) => list.every((_, index, array) => change(array) && index >= 0)],
+      ['filter', (list, change) => list.filter((_, index, array) => change(array) && index >= 0)],
+      ['find', (list, change) => list.find((_, index, array) => change(array) && index < 0)],
+      ['findIndex', (list, change) => list.findIndex((_, index, array) => change(array) && index < 0)],
+      ['flatMap', (list, change) => list.flatMap((_, index, array) => [change(array), index])],
+      ['map', (list, change) => list.map((_, index, array) => change(array) && index >= 0)],
+      ['reduce', (list, change) => list.reduce((acc, _, index, array) => change(array) && acc && index >= 0, true)],
+      ['some', (list, change) => list.some((_, index, array) => change(array) && index < 0)],
+    ])('should not change when a %s callback changes its array', (_, call) => {
+      const list = List.of(1, 2);
+
+      call(list, array => {
+        (array as number[])[0] = 9;
+
+        return true;
+      });
+
+      expect(list.toArray()).toEqual([1, 2]);
+    });
   });
 
   describe('group', () => {
