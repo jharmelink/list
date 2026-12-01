@@ -1,6 +1,6 @@
 # Tasks
 
-All tasks were completed on the branch before this change was written.
+All tasks are completed on the branch. Task 3.4 was added after the pull request review.
 
 ## 1. Single List class
 
