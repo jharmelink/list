@@ -17,7 +17,7 @@ The test runner SHALL resolve `@jharmelink/list` imports to `src/index.ts` durin
 The project SHALL enforce minimum coverage thresholds so that CI fails when coverage regresses below the configured values.
 
 #### Scenario: Threshold failure
-- **WHEN** a code change reduces function coverage below 80%
+- **WHEN** a code change reduces function coverage below 100%
 - **THEN** `yarn test:coverage` exits with a non-zero code
 
 ### Requirement: Types are checked by a separate command

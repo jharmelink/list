@@ -1,8 +1,7 @@
 # List code style rules
 
-Source of truth for code style rules in this project. Mirrored in `CLAUDE.md` for general Claude Code sessions; this
-standalone file exists so review agents (and other tooling) can ingest the rules without pulling in the rest of
-CLAUDE.md.
+Source of truth for code style rules in this project. `CLAUDE.md` links here; this standalone file exists so review
+agents (and other tooling) can ingest the rules without pulling in the rest of CLAUDE.md.
 
 ## Rules
 

@@ -85,6 +85,8 @@ export class List<T> {
     return new List(Empty.filter(this.items, value));
   }
 
+  find<S extends T>(predicate: (item: T, index: number, array: readonly T[]) => item is S): S | undefined;
+  find(predicate: (item: T, index: number, array: readonly T[]) => boolean): T | undefined;
   find(predicate: (item: T, index: number, array: readonly T[]) => boolean): T | undefined {
     return this.toArray().find(predicate);
   }

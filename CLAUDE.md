@@ -18,7 +18,7 @@ yarn format:fix                        # prettier --write
 yarn build                             # vite library build (ESM) into dist/
 ```
 
-Vitest does not typecheck `*.spec.ts` files. `yarn typecheck` does, and it is what verifies the `@ts-expect-error` lines in `test/list.spec.ts`; run it together with `yarn test`. Coverage thresholds (`yarn test:coverage`) are enforced: 90% lines, 80% functions/branches/statements.
+Vitest does not typecheck `*.spec.ts` files. `yarn typecheck` does, and it is what verifies the `@ts-expect-error` lines in `test/list.spec.ts`; run it together with `yarn test`. Coverage thresholds (`yarn test:coverage`) are enforced: 100% lines, functions, branches and statements.
 
 ## Architecture
 
@@ -48,5 +48,5 @@ source of truth for style in this repo. Do not save style rules to auto-memory.
 ### Build & release
 
 - Build is a Vite **library** build emitting ESM (`index.js`) plus one bundled `index.d.ts` (`tsconfig.build.json` is declaration-only and used by `vite-plugin-dts` — Vite produces the JS).
-- Releases are automated via **semantic-release** driven by **Conventional Commits** (`commitlint` enforces this). Commit types map to changelog sections in `.releaserc.yaml`: `feat` → Features, `fix` → Bug fixes; `chore`/`perf`/`test` are hidden. Use these prefixes. A breaking change is `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer.
+- Releases are automated via **semantic-release** driven by **Conventional Commits** (`commitlint` enforces this). Commit types map to changelog sections in `.releaserc.yaml`: `feat` → Features, `fix` → Bug fixes; `chore`/`perf`/`test` are hidden. Use these prefixes. A breaking change is `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer. Prefer `!`: a footer swallows the trailer lines after it (`Co-Authored-By`, `Claude-Session`) into the release notes.
 - Only `main` publishes (`.github/workflows/publish.yml`). Pull requests run `.github/workflows/ci.yml`: commitlint, typecheck, lint, format, tests with coverage and build.

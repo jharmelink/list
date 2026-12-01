@@ -7,10 +7,10 @@ export default defineConfig({
   test: {
     coverage: {
       thresholds: {
-        functions: 80,
-        branches: 80,
-        statements: 80,
-        lines: 90,
+        functions: 100,
+        branches: 100,
+        statements: 100,
+        lines: 100,
       },
       include: ['src/**/*.ts'],
     },

@@ -15,7 +15,7 @@ yarn add @jharmelink/list
 npm install @jharmelink/list
 ```
 
-The package is ESM only and needs Node 20 or later.
+The package is ESM only and needs Node 22 or later.
 
 ## Create
 

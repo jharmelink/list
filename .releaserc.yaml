@@ -2,34 +2,21 @@ branches:
   - main
 
 plugins:
-  - '@semantic-release/commit-analyzer'
-  - '@semantic-release/github'
+  - - '@semantic-release/commit-analyzer'
+    - preset: conventionalcommits
+  - - '@semantic-release/release-notes-generator'
+    - preset: conventionalcommits
+      presetConfig:
+        types:
+          - type: feat
+            section: 'Features'
+          - type: fix
+            section: 'Bug fixes'
+          - type: chore
+            hidden: true
+          - type: perf
+            hidden: true
+          - type: test
+            hidden: true
   - '@semantic-release/npm'
-  - '@semantic-release/release-notes-generator'
-
-analyzeCommits:
-  - path: '@semantic-release/commit-analyzer'
-generateReleaseNotes:
-  - path: '@semantic-release/release-notes-generator'
-    writerOpts:
-      groupBy: 'type'
-      commitGroupsSort:
-        - feat
-        - fix
-      commitsSort: 'header'
-    types:
-      - type: feat
-        section: 'Features'
-      - type: fix
-        section: 'Bug fixes'
-      - type: chore
-        hidden: true
-      - type: perf
-        hidden: true
-      - type: test
-        hidden: true
-    presetConfig: true
-publishPackage:
-  - path: '@semantic-release/npm'
-publishRelease:
-  - path: '@semantic-release/github'
+  - '@semantic-release/github'
