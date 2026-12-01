@@ -7,7 +7,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'List',
-      formats: ['es', 'cjs'],
+      formats: ['es'],
       fileName: 'index',
     },
     sourcemap: true,
@@ -18,5 +18,5 @@ export default defineConfig({
     },
     extensions: ['.ts'],
   },
-  plugins: [dts({ tsconfigPath: './tsconfig.build.json' })],
+  plugins: [dts({ tsconfigPath: './tsconfig.build.json', bundleTypes: true })],
 });
