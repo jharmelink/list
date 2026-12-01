@@ -358,6 +358,14 @@ describe('List', () => {
       ).toEqual([1, 2, 'a', 'b']);
     });
 
+    it('should sort strings first and NaN before every other number when descending', () => {
+      expect(
+        List.of<number | string>('a', 2, Number.NaN, 'b', 1)
+          .sortBy(item => item, 'desc')
+          .toArray(),
+      ).toEqual(['b', 'a', Number.NaN, 2, 1]);
+    });
+
     it('should sort numbers ascending', () => {
       expect(List.of(3, 1, 4, 1, 5).sort().toArray()).toEqual([1, 1, 3, 4, 5]);
     });

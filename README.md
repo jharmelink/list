@@ -147,8 +147,9 @@ List.of(3, 1, 2).sort(); // List [1, 2, 3]
 List.of('c', 'a', 'b').sort(); // List ['a', 'b', 'c']
 ```
 
-Strings are compared with the `en` locale, so the order is the same on every machine. Numbers sort before strings, and
-`NaN` sorts after every other number. For any other order use `toSorted` with your own comparator:
+Strings are compared with the `en` locale, so the order is the same on every machine. In ascending order, numbers sort
+before strings and `NaN` sorts after every other number. `'desc'` reverses the whole order, so strings come first and
+`NaN` comes before every other number. For any other order use `toSorted` with your own comparator:
 
 ```ts
 List.of(3, 1, 2).toSorted((a, b) => b - a); // List [3, 2, 1]

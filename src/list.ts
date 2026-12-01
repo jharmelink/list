@@ -208,7 +208,8 @@ export class List<T> {
   }
 
   /**
-   * Sorts by a number or string key. Numbers sort before strings and `NaN` sorts after every other number.
+   * Sorts by a number or string key. Ascending, numbers sort before strings and `NaN` sorts after every other number.
+   * `'desc'` reverses the whole order, so strings come first and `NaN` comes before every other number.
    */
   sortBy(identifier: (item: T) => number | string, order: 'asc' | 'desc' = 'asc'): List<T> {
     return new List(Sort.sort(this.items, identifier, order));
