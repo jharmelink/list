@@ -71,7 +71,7 @@ Alternative considered for strings: code-unit comparison. It is locale-independe
 
 ### CI split
 
-`ci.yml` runs on pull requests: commitlint, typecheck, lint, format, coverage, build. `publish.yml` runs the same checks and then `yarn release`, on `main` only. `semantic-release` is already a dev dependency, so the third-party release action is not needed.
+`ci.yml` runs on pull requests: commitlint, typecheck, lint, format, coverage, build. A second job runs the tests on Node 20, the lowest version `engines.node` allows. `publish.yml` runs the same checks and then `yarn release`, on `main` only. `semantic-release` is already a dev dependency, so the third-party release action is not needed.
 
 commitlint's body and footer line-length rules are off, because commit bodies in this repo are unwrapped paragraphs.
 

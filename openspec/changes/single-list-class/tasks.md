@@ -24,6 +24,11 @@ All tasks were completed on the branch before this change was written.
 - [x] 3.1 Add `.github/workflows/ci.yml` for pull requests (commitlint, typecheck, lint, format, coverage, build); verify each step's command passes locally
 - [x] 3.2 Limit `.github/workflows/publish.yml` to `main`, run the checks before `yarn release`, use `--frozen-lockfile`, and remove the skip-tests input and the branch-name step; verify each step's command except the release passes locally
 - [x] 3.3 Remove the prerelease branch and the `breaking` type from `.releaserc.yaml`; verify the file lists only `main` under `branches`
+- [x] 3.4 Add a `test-node-20` job to `.github/workflows/ci.yml` that installs with `--ignore-engines` and runs `yarn test` on Node 20, the lowest version `engines.node` allows; verify the job passes on the pull request
+
+## 4. OpenSpec
+
+- [x] 4.1 Remove the repo-local OpenSpec 1 skills (`.claude/skills/openspec-*`) and commands (`.claude/commands/opsx/`), which the user-wide OpenSpec skills replace; verify `openspec validate --all --strict` passes
 
 ## Workflow follow-up
 
