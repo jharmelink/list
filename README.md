@@ -30,23 +30,23 @@ List.from([1, 2, 3]); // from an array, another list or any iterable
 
 ## Read
 
-| Method                          | Description                                            |
-| ------------------------------- | ------------------------------------------------------ |
-| `length`                        | Number of items                                        |
-| `isEmpty()`                     | `true` when the list has no items                      |
-| `get(index)`                    | Item at index, or `undefined` if out of bounds         |
-| `first()`                       | First item, or `undefined`                             |
-| `last()`                        | Last item, or `undefined`                              |
-| `find(predicate)`               | First matching item, or `undefined`                    |
-| `findIndex(predicate)`          | Index of the first matching item, or `-1`              |
-| `includes(item)`                | `true` if the item is in the list                      |
-| `every(predicate)`              | `true` if all items satisfy the predicate              |
-| `some(predicate)`               | `true` if any item satisfies the predicate             |
-| `reduce(reducer, initialValue)` | Standard reduce                                        |
-| `groupBy(identifier, mapper?)`  | Group items into a `Map` of arrays                     |
-| `mapBy(identifier, mapper?)`    | Index items into a `Map`; the last item per key wins   |
-| `toArray()`                     | A copy of the items as an array                        |
-| `toJSON()`                      | Same as `toArray()`, so `JSON.stringify` gives `[...]` |
+| Method                          | Description                                                          |
+| ------------------------------- | -------------------------------------------------------------------- |
+| `length`                        | Number of items                                                      |
+| `isEmpty()`                     | `true` when the list has no items                                    |
+| `get(index)`                    | Item at index, or `undefined` if out of bounds                       |
+| `first()`                       | First item, or `undefined`                                           |
+| `last()`                        | Last item, or `undefined`                                            |
+| `find(predicate)`               | First matching item, or `undefined`; a type guard narrows the result |
+| `findIndex(predicate)`          | Index of the first matching item, or `-1`                            |
+| `includes(item)`                | `true` if the item is in the list                                    |
+| `every(predicate)`              | `true` if all items satisfy the predicate                            |
+| `some(predicate)`               | `true` if any item satisfies the predicate                           |
+| `reduce(reducer, initialValue)` | Standard reduce                                                      |
+| `groupBy(identifier, mapper?)`  | Group items into a `Map` of arrays                                   |
+| `mapBy(identifier, mapper?)`    | Index items into a `Map`; the last item per key wins                 |
+| `toArray()`                     | A copy of the items as an array                                      |
+| `toJSON()`                      | Same as `toArray()`, so `JSON.stringify` gives `[...]`               |
 
 Every list is iterable, so `for...of`, spread and `Array.from` work:
 
@@ -280,6 +280,10 @@ interface Mergeable<T> {
   merge(other: T): T;
 }
 ```
+
+## Migrating from 3.x
+
+- Node 22 or later is required.
 
 ## Migrating from 1.x
 
